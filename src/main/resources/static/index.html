@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SBB Asset Management System</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 40px; 
+            line-height: 1.6; 
+            background-color: #f8f9fa; 
+        }
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            background: white; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+        }
+        .header { 
+            color: #d52b1e; 
+            border-bottom: 3px solid #d52b1e; 
+            padding-bottom: 10px; 
+        }
+        .api-link { 
+            display: inline-block; 
+            margin: 10px 10px 10px 0; 
+            padding: 12px 20px; 
+            background: #f5f5f5; 
+            text-decoration: none; 
+            border-radius: 5px; 
+            border-left: 4px solid #d52b1e; 
+            transition: background-color 0.3s;
+        }
+        .api-link:hover { 
+            background: #e9ecef; 
+        }
+        .section { 
+            margin: 30px 0; 
+        }
+        .tech-stack { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 20px; 
+            margin: 20px 0; 
+        }
+        .tech-card { 
+            background: #f8f9fa; 
+            padding: 20px; 
+            border-radius: 5px; 
+            border-left: 4px solid #28a745; 
+        }
+        .code-snippet { 
+            background: #f1f3f4; 
+            padding: 15px; 
+            border-radius: 5px; 
+            font-family: 'Courier New', monospace; 
+            margin: 10px 0; 
+        }
+        .feature-list { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 15px; 
+        }
+        .feature-item { 
+            background: #e3f2fd; 
+            padding: 15px; 
+            border-radius: 5px; 
+            border-left: 4px solid #2196f3; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="header">🚆 SBB Asset Management System (RAMSI)</h1>
+        
+        <div class="section">
+            <h2>Project Overview</h2>
+            <p>This Spring Boot application demonstrates enterprise-grade asset management patterns for railway infrastructure. Built with modern Java technologies and RESTful API design, it showcases data-driven applications suitable for critical infrastructure management at scale.</p>
+            
+            <p><strong>Domain Context:</strong> Manages railway assets including switches, signals, track sensors, and power systems across the Swiss Federal Railways network. Tracks maintenance schedules, operational status, and provides real-time asset health monitoring.</p>
+        </div>
+
+        <div class="section">
+            <h2>🔗 API Endpoints</h2>
+            <a href="/api/v1/assets" class="api-link">📋 All Assets</a>
+            <a href="/api/v1/assets/statistics" class="api-link">📊 Asset Statistics</a>
+            <a href="/api/v1/assets/status/MAINTENANCE_REQUIRED" class="api-link">⚠️ Maintenance Required</a>
+            <a href="/api/v1/assets/type/Switch" class="api-link">🔀 Railway Switches</a>
+            <a href="/h2-console" class="api-link">🗄️ Database Console</a>
+            <a href="/actuator/health" class="api-link">💚 Health Check</a>
+        </div>
+
+        <div class="section">
+            <h2>🏗️ Technical Architecture</h2>
+            <div class="tech-stack">
+                <div class="tech-card">
+                    <h4>Backend Framework</h4>
+                    <ul>
+                        <li><strong>Spring Boot 3.2</strong> - Enterprise application framework</li>
+                        <li><strong>Spring Data JPA</strong> - Database abstraction layer</li>
+                        <li><strong>Spring Cache</strong> - Performance optimization</li>
+                        <li><strong>Spring Validation</strong> - Input validation</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h4>Data Layer</h4>
+                    <ul>
+                        <li><strong>Hibernate/JPA</strong> - ORM for database operations</li>
+                        <li><strong>H2 Database</strong> - In-memory development database</li>
+                        <li><strong>PostgreSQL</strong> - Production database support</li>
+                        <li><strong>Custom Repositories</strong> - Domain-specific queries</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h4>DevOps & Monitoring</h4>
+                    <ul>
+                        <li><strong>Spring Actuator</strong> - Application monitoring</li>
+                        <li><strong>Profile Configuration</strong> - Environment management</li>
+                        <li><strong>Maven</strong> - Build and dependency management</li>
+                        <li><strong>JUnit 5 & Mockito</strong> - Testing framework</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎯 Key Features Implemented</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <strong>Layered Architecture</strong><br>
+                    Clean separation: Controller → Service → Repository → Entity
+                </div>
+                <div class="feature-item">
+                    <strong>RESTful API Design</strong><br>
+                    CRUD operations with proper HTTP status codes
+                </div>
+                <div class="feature-item">
+                    <strong>Data Validation</strong><br>
+                    Bean validation with custom constraints
+                </div>
+                <div class="feature-item">
+                    <strong>Caching Strategy</strong><br>
+                    Performance optimization for frequently accessed data
+                </div>
+                <div class="feature-item">
+                    <strong>Error Handling</strong><br>
+                    Consistent error responses and exception management
+                </div>
+                <div class="feature-item">
+                    <strong>Testing Coverage</strong><br>
+                    Unit tests with mocking for service layer
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🚀 Sample API Usage</h2>
+            <h4>Create New Asset:</h4>
+            <div class="code-snippet">
+POST /api/v1/assets
+{
+  "assetNumber": "SW-BER-009",
+  "assetType": "Switch", 
+  "location": "Bern Platform 5",
+  "status": "OPERATIONAL",
+  "lastMaintenanceDate": "2024-06-01T10:00:00"
+}
+            </div>
+
+            <h4>Filter Assets by Status:</h4>
+            <div class="code-snippet">
+GET /api/v1/assets/status/MAINTENANCE_REQUIRED
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📊 Asset Categories</h2>
+            <ul>
+                <li><strong>Railway Switches:</strong> Track junction control systems</li>
+                <li><strong>Signal Systems:</strong> Train control and safety signals</li>
+                <li><strong>Track Sensors:</strong> Infrastructure monitoring devices</li>
+                <li><strong>Power Systems:</strong> Electrical infrastructure components</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>🔧 Development Setup</h2>
+            <p><strong>Requirements:</strong> Java 17+, Maven 3.6+</p>
+            <div class="code-snippet">
+mvn spring-boot:run<br>
+# Application starts on http://localhost:8080
+            </div>
+            <p><strong>Database Console:</strong> H2 Console available at <code>/h2-console</code> (JDBC URL: <code>jdbc:h2:mem:testdb</code>, User: <code>sa</code>)</p>
+        </div>
+
+        <div class="section">
+            <h2>📈 Enterprise Patterns Demonstrated</h2>
+            <ul>
+                <li><strong>Domain-Driven Design:</strong> Asset aggregates with business logic</li>
+                <li><strong>Repository Pattern:</strong> Data access abstraction</li>
+                <li><strong>DTO Pattern:</strong> Clean API contracts</li>
+                <li><strong>Dependency Injection:</strong> Loosely coupled components</li>
+                <li><strong>Configuration Management:</strong> Environment-specific settings</li>
+                <li><strong>Monitoring & Observability:</strong> Health checks and metrics</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
